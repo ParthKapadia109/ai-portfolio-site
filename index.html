@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parth Kapadiya — AI Engineer</title>
+<meta name="description" content="Explore Parth Kapadiya's AI engineering portfolio, projects, skills, experience and education.">
+<link rel="stylesheet" href="style.css">
+<script src="profile.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="#home" aria-label="Portfolio home"><span class="mark">PK<span>.</span></span><span class="brandname">Parth Kapadiya</span></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false">Menu</button><nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav><button class="edit-button" id="edit">Customize</button></div><div class="reading-progress" aria-hidden="true"><span id="scroll-progress"></span></div></header>
+<main id="home">
+<section class="hero shell" aria-label="Introduction">
+<div class="hero-frame">
+<div class="hero-top"><h1 id="name">Parth Kapadiya.</h1><p class="eyebrow">Berlin, Germany<br>M.Sc. Artificial Intelligence</p></div>
+<div class="hero-stage"><p class="role" id="role">AI Engineer</p><div class="hero-art" aria-hidden="true"><canvas id="network"></canvas></div></div>
+<div class="hero-bottom"><p class="intro" id="intro">Explore my portfolio of artificial intelligence, machine learning and software engineering work.</p><div class="actions"><a class="primary" href="#projects">Explore projects</a><a class="secondary" href="#experience">My background</a></div></div>
+</div>
+<a class="scroll-cue" href="#projects"><span class="scroll-line"></span> Scroll to explore</a>
+</section>
+<section class="work section shell" id="projects"><div class="heading"><div><h2>GitHub projects</h2></div><p>Explore AI, data analytics and robotics projects from my GitHub.</p></div><div class="project-toolbar"><div id="project-filters" class="project-filters" role="group" aria-label="Filter projects by category"></div><label class="project-search"><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects" autocomplete="off"></label></div><p id="project-count" class="project-count" role="status" aria-live="polite"></p><div class="project-grid" id="projects-list"></div></section>
+<section class="section skills-section" id="skills"><div class="shell"><div class="heading"><div><h2>Technical skills</h2></div><p>Tools and technologies across the AI pipeline.</p></div><div class="skill-grid" id="skills-list"></div></div></section>
+<section class="section shell background" id="experience"><div class="heading"><div><h2>Experience</h2></div></div><div id="experience-list" class="timeline"></div></section>
+<section class="section shell education" id="education"><div class="heading"><div><h2>Education</h2></div></div><div id="education-list" class="timeline"></div></section>
+<section class="shell contact" id="contact"><div><h2>Let's connect.</h2><p id="contact-message">Add your contact details to complete your portfolio.</p></div><div id="contact-links"></div></section>
+</main>
+<footer class="shell footer"><span>© <span id="year"></span> <span id="footer-name">Parth Kapadiya</span></span><a href="#home">Back to top</a></footer>
+<dialog id="editor"><form id="edit-form"><header class="editor-header"><div><h2>Edit portfolio</h2><p>Changes are saved in this browser only.</p></div><button type="button" class="close" id="close" aria-label="Close editor">×</button></header><div class="editor-body" id="fields"></div><footer class="editor-footer"><button type="button" class="secondary" id="reset">Reset to published content</button><button type="submit" class="primary">Save changes</button></footer></form></dialog>
+</body></html>
