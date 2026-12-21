@@ -1,19 +1,6 @@
 "use strict";
 const $=s=>document.querySelector(s), el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a;};
-const KEY="parth-portfolio-v2";
-const defaults=window.PORTFOLIO;
-let profile=structuredClone(defaults);
-try{
- const data=localStorage.getItem(KEY),legacy=localStorage.getItem("parth-portfolio-v1");
- const stored=JSON.parse(data||legacy||"null");
- if(stored?.name&&Array.isArray(stored.projects)&&Array.isArray(stored.skills)&&Array.isArray(stored.experience)&&Array.isArray(stored.education)){
-  profile={...defaults,...stored};
-  if(!data&&legacy){
-   profile.projects=defaults.projects.map(p=>{const prior=stored.projects.find(x=>x.repo===p.repo||x.name===p.name);return prior?{...p,...prior,repo:p.repo,url:p.url,image:p.image,previewType:p.previewType,category:p.category,description:p.repo==="credit-card-default-prediction"?p.description:prior.description||p.description}:p;});
-   for(const p of stored.projects)if(!defaults.projects.some(x=>x.repo===p.repo||x.name===p.name))profile.projects.push(p);
-  }
- }
-}catch{}
+const profile=structuredClone(window.PORTFOLIO);
 const excludedWebRepos=new Set(["AERF","KeepHealthy","MEAN-Stack","React_blog_e-commerce","react-json-server-curd","Portfolio","react-website","demo"]);
 profile.projects=profile.projects.filter(p=>p.category!=="Web development"&&!excludedWebRepos.has(p.repo)&&!excludedWebRepos.has((p.url||"").split("/").filter(Boolean).pop()));
 let activeCategory="All",searchTerm="";
@@ -59,10 +46,6 @@ function render(){const p=profile;$("#name").textContent=p.name.endsWith(".")?p.
 }
 render();
 const menu=$(".menu"),nav=$(".nav nav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});nav.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");});
-const dialog=$("#editor"), fields=$("#fields"), form=$("#edit-form");let draft;
-function field(parent,obj,key,label,kind="text"){const l=el("label","",label);const input=el(kind==="textarea"?"textarea":"input");if(kind==="checkbox"){input.type="checkbox";input.checked=!!obj[key];input.addEventListener("change",()=>obj[key]=input.checked);l.prepend(input);}else{if(kind!=="textarea")input.type=kind;input.value=obj[key]||"";input.addEventListener("input",()=>obj[key]=input.value);l.append(input);}parent.append(l);}
-function makeFields(){fields.replaceChildren();const group=(name)=>{let g=el("section","edit-group");g.append(el("h3","",name));fields.append(g);return g;};let g=group("Profile");field(g,draft,"name","Full name");field(g,draft,"role","Professional title");field(g,draft,"intro","Introduction","textarea");g=group("Projects");draft.projects.forEach((v,i)=>{g.append(el("h4","", "Project "+(i+1)));field(g,v,"name","Project name");field(g,v,"description","Description","textarea");field(g,v,"tags","Technologies (comma separated)");field(g,v,"url","Project URL");field(g,v,"sample","Mark as example","checkbox");});g=group("Skills");draft.skills.forEach((v,i)=>{g.append(el("h4","", "Skill category "+(i+1)));field(g,v,"title","Category");field(g,v,"items","Skills (comma separated)");field(g,v,"sample","Mark as example","checkbox");});for(let type of ["experience","education"]){g=group(type[0].toUpperCase()+type.slice(1));draft[type].forEach(v=>{field(g,v,"title",type==="experience"?"Role":"Degree / qualification");field(g,v,"organization","Organization");field(g,v,"date","Dates");field(g,v,"description","Description","textarea");field(g,v,"sample","Mark as example","checkbox");});let add=el("button","secondary","Add "+(type==="experience"?"experience":"education"));add.type="button";add.onclick=()=>{draft[type].push({title:"",organization:"",date:"",description:"",sample:false});makeFields();};g.append(add);}g=group("Contact");field(g,draft,"email","Email","email");field(g,draft,"linkedin","LinkedIn URL");field(g,draft,"github","GitHub URL");}
-$("#edit").onclick=()=>{draft=structuredClone(profile);makeFields();dialog.showModal();};$("#close").onclick=()=>dialog.close();$("#reset").onclick=()=>{draft=structuredClone(defaults);makeFields();};form.onsubmit=e=>{e.preventDefault();if(!draft.name.trim()||!draft.role.trim()){alert("Please enter a name and professional title.");return;}profile=draft;try{localStorage.setItem(KEY,JSON.stringify(profile));}catch{alert("Browser storage is unavailable. Changes will last only until reload.");}render();setupReveal();dialog.close();};
 const canvas=$("#network"), ctx=canvas.getContext("2d");
 function paint(){
  if(!ctx)return;

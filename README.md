@@ -13,6 +13,6 @@ Extract the ZIP and open index.html in your browser.
 5. Check Pages settings for your live website URL.
 
 ## Edit
-Edit profile.js for published personal information, project details and contact links; style.css for appearance; index.html for page structure; app.js for interactions. The website's Customize control saves changes only in the current browser and does not change the hosted source.
+Edit profile.js for published personal information, project details and contact links; style.css for appearance; index.html for page structure; app.js for interactions. The public portfolio uses the published content in profile.js and no longer includes a visitor-facing editor.
 
 Your email is included in profile.js. Review any personal details before public deployment. The GitHub repository previews and illustrative images are bundled locally.
